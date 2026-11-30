@@ -1,11 +1,40 @@
-/* Gentle click feedback for every calculator key. Haptics depend on browser/device support. */
+/* Optional click sound and native browser haptics for calculator keys. */
 (() => {
   'use strict';
+  const STORAGE_KEY = 'fx82_haptics_enabled';
+  const toggle = document.getElementById('haptics-toggle');
   let audioContext = null;
   let lastFeedbackAt = 0;
+  let hapticsEnabled = true;
+
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved !== null) hapticsEnabled = saved === 'true';
+  } catch (_) { /* Keep the default for private/restricted browsing. */ }
+
+  function updateToggle() {
+    if (!toggle) return;
+    toggle.setAttribute('aria-pressed', String(hapticsEnabled));
+    const vibrationAvailable = typeof navigator.vibrate === 'function';
+    toggle.textContent = vibrationAvailable
+      ? 'Vibration: ' + (hapticsEnabled ? 'On' : 'Off')
+      : 'Vibration unavailable';
+    toggle.title = vibrationAvailable
+      ? 'Toggle short phone vibration on calculator key presses'
+      : 'This browser does not expose the Web Vibration API; the preference is retained for supported devices';
+  }
+
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      hapticsEnabled = !hapticsEnabled;
+      try { localStorage.setItem(STORAGE_KEY, String(hapticsEnabled)); } catch (_) {}
+      if (!hapticsEnabled && typeof navigator.vibrate === 'function') navigator.vibrate(0);
+      updateToggle();
+    });
+  }
+  updateToggle();
 
   function playClick() {
-    // Very quiet, short numeric-key style tick: audible confirmation without a loud beep.
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
@@ -18,7 +47,7 @@
       osc.frequency.setValueAtTime(980, now);
       osc.frequency.exponentialRampToValueAtTime(720, now + 0.012);
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.018, now + 0.002);
+      gain.gain.exponentialRampToValueAtTime(0.014, now + 0.002);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.018);
       osc.connect(gain);
       gain.connect(audioContext.destination);
@@ -28,13 +57,10 @@
   }
 
   function vibrate() {
-    // 35 ms gives a short tactile tick. Browsers decide the actual motor strength.
-    try {
-      if (typeof navigator.vibrate === 'function') navigator.vibrate(35);
-    } catch (_) { /* Unsupported or disabled. */ }
+    if (!hapticsEnabled || typeof navigator.vibrate !== 'function') return;
+    try { navigator.vibrate(28); } catch (_) { /* Unsupported or disabled by device. */ }
   }
 
-  // pointerdown gives immediate feedback on touch and mouse; delegation covers every calculator key.
   document.addEventListener('pointerdown', (event) => {
     const button = event.target.closest('.calculator button');
     if (!button || button.disabled) return;

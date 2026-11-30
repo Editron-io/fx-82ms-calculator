@@ -15,9 +15,26 @@
 </head>
 
 <body id="char">
-  <h2>Scientific Calculator</h2>
-  <h5>Try it with your keyboard👇</h5>
-  <div class="workspace">
+  <header class="site-header">
+    <a class="brand-lockup" href="#" aria-label="Scientific Calculator home">
+      <span class="brand-mark">fx</span>
+      <span class="brand-copy">
+        <strong>Scientific Calculator</strong>
+        <small>FX-82MS · Precision workspace</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <span class="ready-indicator"><i></i> Ready to calculate</span>
+      <button type="button" class="haptics-toggle" id="haptics-toggle" aria-pressed="true">Vibration: On</button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="page-intro">
+      <h1>Scientific Calculator</h1>
+      <p>Perform scientific calculations with a familiar, precise interface.</p>
+    </div>
+    <div class="workspace">
   <div class="calculator">
     <span class="model">fx-82MS</span>
 
@@ -178,6 +195,7 @@
     </table>
   </div>
 
+  <aside class="side-panels" aria-label="Calculator tools">
   <section class="recorder" id="recorder">
     <h3 class="rec-heading">Worked examples</h3>
 
@@ -216,8 +234,52 @@
       lighting up each key as it goes. Examples are stored in this browser, so they survive a reload.
     </p>
   </section>
-  </div>
 
+  <section class="history-panel" id="history-panel" aria-labelledby="history-title">
+    <div class="panel-heading-row">
+      <div>
+        <h3 class="utility-heading" id="history-title">Calculation history</h3>
+        <p class="panel-subtitle">Your recent successful calculations</p>
+      </div>
+      <button type="button" class="text-action" id="history-clear">Clear</button>
+    </div>
+    <div class="history-list" id="history-list" aria-live="polite">
+      <p class="history-empty">Your calculations will appear here.</p>
+    </div>
+  </section>
+
+  <details class="keyboard-panel" id="keyboard-guide">
+    <summary>
+      <span><strong>Keyboard shortcuts</strong><small>Use your physical keyboard</small></span>
+      <span class="summary-chevron" aria-hidden="true">⌄</span>
+    </summary>
+    <div class="shortcut-grid">
+      <div class="shortcut-row"><span>Numbers</span><kbd>0–9</kbd></div>
+      <div class="shortcut-row"><span>Basic operations</span><kbd>+ − * /</kbd></div>
+      <div class="shortcut-row"><span>Calculate</span><kbd>Enter</kbd><kbd>=</kbd></div>
+      <div class="shortcut-row"><span>Delete character</span><kbd>Backspace</kbd></div>
+      <div class="shortcut-row"><span>Clear calculator</span><kbd>Esc</kbd></div>
+      <div class="shortcut-row"><span>Move cursor / recall</span><kbd>← ↑ ↓ →</kbd></div>
+      <div class="shortcut-row"><span>Trigonometry</span><kbd>S</kbd><kbd>C</kbd><kbd>T</kbd></div>
+      <div class="shortcut-row"><span>Logarithms</span><kbd>L</kbd><kbd>N</kbd></div>
+      <div class="shortcut-row"><span>Square root / Pi</span><kbd>R</kbd><kbd>P</kbd></div>
+      <div class="shortcut-row"><span>Mode menu</span><kbd>M</kbd></div>
+      <div class="shortcut-row"><span>SHIFT modifier</span><kbd>Shift</kbd></div>
+      <div class="shortcut-row"><span>Statistics shortcuts</span><kbd>Shift + 1</kbd><kbd>Shift + 2</kbd></div>
+    </div>
+    <p class="shortcut-note">Keyboard input is ignored while you are typing in the example-name field.</p>
+  </details>
+  </aside>
+  </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>Scientific Calculator FX-82</span>
+    <span>Designed for clarity, consistency and accessible interaction</span>
+    <span class="footer-version">Web edition · v1.1</span>
+  </footer>
+
+  <script src="history.js" defer></script>
   <script src="button-feedback.js" defer></script>
 
 </body>

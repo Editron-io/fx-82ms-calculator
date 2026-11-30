@@ -1374,6 +1374,13 @@ function operate() {
   isErrorState = (res === "Syntax ERROR" || res === "Math ERROR");
   justEvaluated = !isErrorState;
   fracShown = false;
+
+  // Notify the separate history UI only after a successful calculation.
+  if (!isErrorState) {
+    window.dispatchEvent(new CustomEvent("fx82:calculation", {
+      detail: { expression: rawInput, result: res, timestamp: Date.now() }
+    }));
+  }
   // Like the original: expressions entered with a b/c show a fraction result
   if (!isErrorState && rawInput.includes("┘")) {
     showFractionResult(true);
