@@ -1,3 +1,7 @@
+#fx-82ms-calculator url
+https://easicalculator.netlify.app/
+
+
 # Scientific Calculator FX82
 ### Advanced Scientific Calculator, Equation Solver & Mathematics Toolkit
 
