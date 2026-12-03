@@ -4,8 +4,9 @@
   "private": true,
   "description": "Dual-model CASIO scientific calculator web application",
   "scripts": {
-    "test": "node --test tests/*.test.js && node tests/power-cycle.test.js",
+    "test": "node --test tests/*.test.js && node tests/power-cycle.test.js && node tests/mobile-viewport.test.js",
     "check": "node --check launcher.js && node --check model-switcher.js && node --check history.js && node --check recorder.js && node --check button-feedback.js && node --check fx82/calculator.js && node --check fx82/lcd-display.js && node --check fx991/app.js && node --check fx991/engine.js",
-    "test:power": "node tests/power-cycle.test.js"
+    "test:power": "node tests/power-cycle.test.js",
+    "test:mobile": "node tests/mobile-viewport.test.js"
   }
 }
