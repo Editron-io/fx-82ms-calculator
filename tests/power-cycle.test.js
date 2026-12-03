@@ -1,0 +1,12 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const app = fs.readFileSync(path.join(__dirname, '..', 'fx991', 'app.js'), 'utf8');
+assert(app.includes('state.isPoweringOff = false;'), 'OFF transition releases power lock');
+assert(app.includes('state.bootOff = true;'), 'OFF transition enters boot-off state');
+assert(app.includes("if (key === 'ON')"), 'ON key handler exists');
+const offFn = app.slice(app.indexOf('function powerOffSequence()'), app.indexOf('function commitGridCell('));
+const offCode = offFn.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+assert(!/window\.(?:casioWindow\.)?close\(\)/.test(offCode), 'OFF does not close browser window');
+assert(app.includes("if (key === 'ON') {\n        state.shift = false;\n        state.bootOff = false;"), 'ON clears boot-off state');
+console.log('Power cycle regression checks: 5 passed');

@@ -1,0 +1,31 @@
+CASIO fx-991ES PLUS (2nd Edition) - update notes
+
+Changed:
+- app.js: implemented the same short Web Audio key click as the first calculator (sine oscillator, 980 Hz to 720 Hz, 20 ms, gain 0.014).
+- app.js: enabled key sound by default; it now runs for all calculator keys, including ON/SHIFT while the calculator is booted off.
+- app.js: added 28 ms navigator.vibrate haptic feedback with a 25 ms debounce and a persisted fx991_haptics_enabled preference (defaults to enabled).
+- app.js: corrected responsive fitting to use the actual 364 x 757 design canvas, a 12 px mobile width margin, and 48 px bottom breathing room; it fits down without enlarging the calculator and recalculates on resize/orientation/visual viewport changes.
+- styles.css: added touch-action: manipulation and disabled the long-press callout on buttons/role=button surfaces without changing their layout.
+
+Preserved:
+- index.html and engine.js are unchanged.
+- All calculator key mappings, rendering, modes, scientific operations and calculation routines are retained.
+
+Sizing note:
+- The second calculator's original CSS canvas is 364 x 757 px (the .calc-outer is 320 x 665 px, transformed by 1.1375).
+- The first calculator's outer dimensions were 336 x 608 px. The fx-991ES PLUS has a different, taller physical layout; forcing it into 336 x 608 would distort or compress its buttons. This update preserves its original proportions and applies the same mobile fit behavior instead.
+
+Verification performed:
+- node --check app.js: passed.
+- node --check engine.js: passed.
+- Arithmetic precedence: 2 + 3 x 4 = 14.
+- Square root: sqrt(81) = 9.
+- Trigonometry: sin(30 degrees) = 0.5.
+- Logarithm: log(100) = 2.
+- Fraction addition: 1/2 + 1/3 = 5/6.
+- Unit conversion: 10 inches = 25.4 cm.
+- Matrix determinant and vector dot product spot checks passed.
+
+Device note:
+- Web Audio click sound requires a browser that supports AudioContext and a user gesture.
+- Vibration requires navigator.vibrate support; Android browsers commonly support it, while iOS Safari generally does not expose it.
